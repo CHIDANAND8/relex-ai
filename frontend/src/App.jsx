@@ -1,8 +1,7 @@
+import Workspace from "./pages/Workspace";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useEffect, useState } from "react";
 
-import Login from "./pages/Login";
-import Signup from "./pages/Signup";
 import UserChat from "./pages/UserChat";
 import OAuthCallback from "./pages/OAuthCallback";
 
@@ -145,8 +144,9 @@ function App() {
 
       <Routes>
         {/* AUTH */}
-        <Route path="/" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
+        <Route path="/" element={<Workspace />} />
+        <Route path="/login" element={<Workspace />} />
+        <Route path="/signup" element={<Workspace createAccount />} />
 
         {/* USER */}
         <Route path="/chat" element={<UserChat />} />

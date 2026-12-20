@@ -5,6 +5,7 @@ WORKDIR /app
 # Install system dependencies needed for pymupdf, Pillow etc.
 RUN apt-get update && apt-get install -y \
     gcc \
+    ffmpeg \
     libffi-dev \
     libglib2.0-0 \
     libsm6 \

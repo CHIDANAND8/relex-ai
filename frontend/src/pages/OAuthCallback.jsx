@@ -1,89 +1,59 @@
-import { useEffect, useState, useRef } from "react";
-import { useNavigate } from "react-router-dom";
-import { oauthCallback } from "../services/api";
+import { useEffect, useRef, useState } from "react";
+import { apiFetch } from "../services/apiClient";
+import { PasswordRecovery } from "../components/PasswordRecovery";
 
 export default function OAuthCallback() {
+  const started = useRef(false);
   const [error, setError] = useState("");
-  const navigate = useNavigate();
-  const hasExecutedRef = useRef(false);
+  const [verified, setVerified] = useState(null);
 
   useEffect(() => {
-    if (hasExecutedRef.current) return;
-    hasExecutedRef.current = true;
-
-    const processCallback = async () => {
+    if (started.current) return;
+    started.current = true;
+    async function finish() {
       const params = new URLSearchParams(window.location.search);
-      const code = params.get("code");
-      const state = params.get("state") || "google";
-      const errorParam = params.get("error");
-      const errorDescription = params.get("error_description");
-
-      if (errorParam) {
-        setError(errorDescription || `OAuth provider access error: ${errorParam}`);
+      window.history.replaceState(null, "", "/oauth/callback");
+      const saved = sessionStorage.getItem("hrGoogle");
+      sessionStorage.removeItem("hrGoogle");
+      const flow = saved && JSON.parse(saved);
+      if (!flow?.state || params.get("state") !== flow.state || Date.now() - flow.started > 600000) {
+        throw new Error("Sign-in expired or could not be verified. Start again.");
+      }
+      if (params.has("error") || !params.get("code")) {
+        throw new Error("Google sign-in was canceled or declined.");
+      }
+      const result = await apiFetch("/hr/google", {
+        method: "POST",
+        body: JSON.stringify({
+          code: params.get("code"), verifier: flow.verifier, role: flow.role, recovery: !!flow.recovery,
+          redirect: window.location.origin + "/oauth/callback",
+        }),
+      });
+      if (flow.recovery && result.resetCode) {
+        setVerified(result);
         return;
       }
-
-      if (!code) {
-        setError("Authorization code is missing from OAuth response.");
-        return;
+      if (result.pending) {
+        sessionStorage.setItem("hrGoogleNotice", "Google account verified. HR must approve your access before you can sign in.");
+      } else if (result.token) {
+        sessionStorage.setItem("hrSession", result.token);
+      } else {
+        throw new Error("Google sign-in did not complete.");
       }
+      window.location.replace("/");
+    }
+    finish().catch(e => setError(e.message));
+  }, []);
 
-      try {
-        const data = await oauthCallback({
-          provider: state,
-          code: code,
-          redirectUri: window.location.origin + "/oauth/callback"
-        });
-
-        // Save session
-        localStorage.removeItem("lastConversation");
-        localStorage.setItem("user", JSON.stringify(data));
-
-        // Role-based redirect
-        if (data.role === "admin") {
-          navigate("/admin");
-        } else {
-          navigate("/chat");
-        }
-      } catch (err) {
-        console.error("OAuth authentication error:", err);
-        setError(err.message || "Failed to authenticate with OAuth provider.");
-      }
-    };
-
-    processCallback();
-  }, [navigate]);
-
-  return (
-    <div className="auth-page-wrapper d-flex flex-column align-items-center justify-content-center text-white" style={{ minHeight: "100vh" }}>
-      <div className="auth-card text-center p-5" style={{ maxWidth: "480px" }}>
-        {error ? (
-          <>
-            <div className="text-danger mb-3" style={{ fontSize: "3rem" }}>⚠️</div>
-            <h3 className="text-danger fw-bold mb-3">Authentication Failed</h3>
-            <div className="alert alert-danger py-2 text-start small mb-4" style={{ background: "rgba(239, 68, 68, 0.1)", borderColor: "rgba(239, 68, 68, 0.3)", color: "#fca5a5" }}>
-              {error}
-            </div>
-            <div className="d-flex gap-2">
-              <button className="btn btn-outline-light flex-fill" onClick={() => navigate("/signup")}>
-                Try Signup Again
-              </button>
-              <button className="btn btn-info flex-fill" onClick={() => navigate("/")}>
-                Return to Login
-              </button>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="spinner-border text-info mb-4" role="status" style={{ width: "3rem", height: "3rem" }}>
-              <span className="visually-hidden">Loading...</span>
-            </div>
-            <h3 className="auth-font-title mb-2">Connecting Account</h3>
-            <p className="text-light-50 small mb-0">Verifying secure OAuth credentials with Google. Please wait...</p>
-          </>
-        )}
-      </div>
+  if (verified) return <main className="rx rx-login">
+    <div className="rx-card"><PasswordRecovery verified={verified}/></div>
+  </main>;
+  return <main className="rx rx-login">
+    <div className="rx-card">
+      <h1>Google sign-in</h1>
+      {error ? <><p role="alert">{error}</p><a href="/login">Back to sign in</a></> :
+        <p role="status">Verifying your Google account…</p>}
     </div>
-  );
+  </main>;
 }
 

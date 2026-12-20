@@ -1357,8 +1357,28 @@ if (ctxHeader) {
       >
         <div style={{ maxWidth: "860px", width: "100%", margin: "0 auto", height: (!conversationId && messages.length === 0) ? "100%" : "auto" }}>
           {!conversationId && messages.length === 0 ? (
-             <div className="h-100 d-flex flex-column justify-content-center align-items-center p-3 text-center" style={{ zIndex: 10 }}>
-                  {/* Center Brand Header */}
+             <div className="d-flex flex-column justify-content-center align-items-center p-3 text-center" style={{ minHeight: "100%", zIndex: 10 }}>
+                  {user?.role !== "admin" ? (
+                    <section className="w-100 text-start mb-4">
+                      <h2 className="fw-bold mb-3">Employee Control Center</h2>
+                      <div className="row g-3">
+                        {[
+                          ["Attendance", "View time records", "var(--accent-cyan)"],
+                          ["Requests", "Track leave", "var(--accent-amber)"],
+                          ["Documents", "Letters & payslips", "var(--accent-emerald)"],
+                        ].map(([section, label, color]) => (
+                          <div className="col-12 col-md-4" key={section}>
+                            <a href={"/?section=" + section} className="glass-card d-block h-100 text-decoration-none p-3">
+                              <strong>{section}</strong>
+                              <span className="d-block mt-2 small" style={{ color }}>{label} ?</span>
+                            </a>
+                          </div>
+                        ))}
+                      </div>
+                      <a href="/" className="d-inline-block mt-3 text-info">Open HR assistants ?</a>
+                    </section>
+                  ) : (
+
                   <div className="mb-4 d-flex flex-column align-items-center">
                     <div style={{ width: "64px", height: "64px", borderRadius: "20px", background: "linear-gradient(135deg, #00d2ff, #3b82f6, #d900ff)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "32px", boxShadow: "0 12px 36px rgba(0, 210, 255, 0.35)", marginBottom: "18px" }}>
                       ⚡
@@ -1370,6 +1390,8 @@ if (ctxHeader) {
                       Powered by high-throughput multi-model intelligence, RAG document knowledge, and real-time reasoning.
                     </p>
                   </div>
+
+                  )}
 
                   {/* 4 Quick Prompt Cards Grid */}
                   <div className="empty-chat-starter-grid w-100 mb-4">

@@ -1,0 +1,196 @@
+.rx {
+  --ink: #152544;
+  --accent: #4149ce;
+  --line: #dfe5ef;
+  background: #f6f8fc;
+  color: var(--ink);
+  height: 100dvh;
+  width: 100%;
+  overflow: auto;
+  font: 15px/1.5 var(--font-main);
+  overflow-wrap: anywhere;
+}
+.rx * {box-sizing: border-box}
+.rx h1 {font-size: clamp(27px, 4vw, 38px); letter-spacing: -.045em; font-weight: 700; margin: 0 0 8px}
+.rx h2 {font-size: 17px; font-weight: 700; margin: 30px 0 14px}
+.rx p {color: #586982; margin: 8px 0 18px}
+.rx button, .rx input, .rx select, .rx textarea {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 11px 16px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+}
+.rx input, .rx select, .rx textarea {display: block; width: 100%; margin: 6px 0 17px}
+.rx label {width: 100%; display: block; font-weight: 600}
+.rx button {font-weight: 600; cursor: pointer; transition: .16s}
+.rx button:hover, .rx button.selected {background: #edf0ff; color: var(--accent); border-color: #9ea7f9}
+.rx button.primary {background: var(--accent); color: white; border-color: transparent}
+.rx button.primary:hover {background: #3036af}
+.rx button:disabled {opacity: .6; cursor: default}
+.rx :focus-visible {outline: 3px solid #819aff; outline-offset: 2px}
+.rx [role=alert] {background: #ffebeb; color: #991c34; padding: 14px; margin: 14px 0; border-radius: 8px}
+.rx a {color: var(--accent); font-weight: 600}
+.rx-card {padding: clamp(16px, 3vw, 26px); margin: 14px 0; background: white; border: 1px solid var(--line); border-radius: 17px}
+.rx-card h2 {margin-top: 0}
+.rx-body {white-space: pre-wrap; margin: 12px 0; line-height: 1.7}
+.rx-logo {font-size: 19px; letter-spacing: .06em; display: block; margin: 10px 12px 38px}
+.rx-login {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at 12% 5%, #c9ddff, transparent 52%),
+              radial-gradient(ellipse at 92% 85%, #e2d6ff, transparent 50%), #f4f7ff;
+}
+.rx-login .rx-card {width: min(440px,100%); padding: clamp(22px,5vw,42px); box-shadow: 0 26px 80px #2938751a}
+.rx-login .rx-logo {color: var(--accent); margin-left: 0}
+.rx-login h1 {font-size: 30px}
+.rx-login button {width: 100%; display: block; text-align: center}
+.rx-login .rx-modes {display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #eef1fa; margin: 22px 0}
+.rx-login .rx-modes button {border-color: transparent; background: transparent; color: #50607b}
+.rx-login .rx-modes button[aria-pressed=true] {background: white; color: var(--accent); box-shadow: 0 2px 6px #25376820}
+.rx-login .rx-switch {margin-top: 10px; color: var(--accent); border-color: transparent}
+.rx-login [role=status] {padding: 12px; color: #145c49; background: #e8f7f1; border-radius: 10px}
+.rx-login .rx-card {min-width: 0}
+.rx-login .rx-logo {margin-bottom: 22px}
+.rx-login button.rx-google {display:flex; align-items:center; justify-content:center; gap:12px}
+.rx-reset-dialog {margin:auto; width:min(92%,440px); padding:24px; border-radius:16px; background:var(--bg-app); color:var(--ink); border:1px solid var(--line)}
+.rx-reset-dialog::backdrop {background:#07091d99}
+.rx-reset-dialog code {display:block; user-select:all; margin:16px 0; overflow-wrap:anywhere}
+.rx-divider {display:flex; gap:14px; align-items:center; margin:15px 0; font-size:13px}
+.rx-divider::before,.rx-divider::after {content:""; height:1px; flex:1; background:var(--line)}
+.rx-shell {
+  --ink: var(--text-primary);
+  --accent: #2463d6;
+  --line: var(--border-medium);
+  --highlight: var(--accent-cyan);
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  background: radial-gradient(ellipse at 65% 0, #5348ef12, transparent 65%), var(--bg-app);
+  color-scheme: dark;
+}
+body.light-mode .rx-shell {color-scheme: light; --highlight: #00688b}
+.rx-shell p, .rx-shell header div {color: var(--text-secondary)}
+.rx-shell a {color: var(--highlight)}
+.rx-shell .rx-card, .rx-shell button, .rx-shell input, .rx-shell textarea, .rx-shell select {
+  background: var(--bg-card);
+  color: var(--ink);
+}
+.rx-shell select option {background: var(--bg-app)}
+.rx-shell button:hover, .rx-shell button.selected {
+  background: var(--bg-sidebar-active);
+  border-color: var(--highlight);
+  color: var(--highlight);
+}
+.rx-shell .rx-tools h2:first-child {margin-top: 0}
+.rx-shell .rx-tools button {background-color: var(--bg-input)}
+.rx-shell .rx-tools button.selected {background-color: var(--bg-sidebar-active)}
+.rx-shell .rx-ask input {background: transparent}
+.rx-shell .rx-summary {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.rx-summary button {
+  --tone: var(--highlight);
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  text-align: left;
+  padding: clamp(14px,2vw,24px);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 8%, transparent), transparent), var(--bg-card);
+  border-color: color-mix(in srgb, var(--tone) 28%, transparent);
+}
+.rx-summary button:nth-child(2) {--tone: #f5ad30}
+.rx-summary button:nth-child(3) {--tone: #28c99b}
+body.light-mode .rx-summary button:nth-child(2) {--tone: #985100}
+body.light-mode .rx-summary button:nth-child(3) {--tone: #007857}
+.rx-summary span {font-size: 12px; text-transform: uppercase; letter-spacing: .075em; color: var(--text-secondary)}
+.rx-summary strong {font-size: 36px; margin: 6px 0}
+.rx-summary em {font-style: normal; font-size: 13px; color: var(--tone); border-top: 1px solid var(--line); padding-top: 10px}
+.rx-shell .rx-logo {color: #68dcff}
+.rx-shell .rx-row button {font-size: 14px}
+.rx-shell .rx-grid span {background: #00d2ff18; color: var(--highlight)}
+.rx-shell .rx-grid button:nth-child(3n+2) span {background: #10b9811c; color: #18b98c}
+.rx-shell .rx-grid button:nth-child(3n) span {background: #f59e0b1a; color: #e8a32c}
+.rx aside {display: flex; flex-direction: column; padding: 26px 16px; background: var(--bg-sidebar); border-right: 1px solid #ffffff12; color: white}
+.rx nav {flex: 1}
+.rx aside button {display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: none; background: transparent; color: #ced7ed; margin-bottom: 6px}
+.rx aside button.selected, .rx aside button:hover {background: #00d2ff20; color: white}
+.rx aside span {font-size: 18px; width: 20px; color: #67dafa}
+.rx main {overflow: auto; min-width: 0}
+.rx header, .rx-line {display: flex; justify-content: space-between; align-items: center; gap: 10px}
+.rx header {background: var(--bg-header); border-bottom: 1px solid var(--line); padding: 20px 4%}
+.rx header div {font-size: 13px; color: #526480}
+.rx section {width: min(94%,1150px); margin: 30px auto 70px}
+.rx-ask {display: flex; align-items: center; gap: 10px; margin: 24px 0; background: var(--bg-card); padding: 12px; border-radius: 18px; border: 1px solid var(--border-accent); box-shadow: 0 7px 24px #303a9220}
+.rx-ask span {color: var(--highlight); font-size: 25px; margin-left: 6px}
+.rx-ask input {flex: 1; margin: 0; border: 0; padding: 10px 4px}
+.rx-ask button {white-space: nowrap}
+.rx-grid {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px}
+.rx-grid button {display: flex; align-items: center; gap: 12px; padding: 18px; text-align: left}
+.rx-grid span {display: grid; place-items: center; background: #eeefff; color: var(--accent); border-radius: 11px; width: 38px; height: 38px; font-size: 21px}
+.rx-grid button:nth-child(3n+2) span {background: #d9f6f1; color: #0c706b}
+.rx-grid button:nth-child(3n) span {background: #ffeddb; color: #974b12}
+.rx-row {display: flex; align-items: center; gap: 10px; flex-wrap: wrap}
+.rx-row label {flex: 1 1 170px}
+.rx small {display: inline-block; background: #10b98120; color: #36cb9f; font-weight: 600; border-radius: 20px; padding: 4px 10px}
+.rx button.rx-line {width: 100%; margin-bottom: 6px; text-align: left}
+body.light-mode .rx main small {color: #00664b}
+@media(max-width: 620px) {
+  .rx-shell .rx-summary {grid-template-columns: 1fr; gap: 8px; margin-top: 16px}
+  .rx-summary button {display: flex; align-items: center; gap: 10px; padding: 12px}
+  .rx-summary span {font-size: 11px; letter-spacing: .02em}
+  .rx-summary strong {font-size: 19px; margin: 0}
+  .rx-summary em {margin-left: auto; text-align: right; font-size: 12px; padding: 0; border: 0}
+  .rx-shell .rx-tools {padding: 14px}
+}
+@media(max-width: 980px) {
+  .rx-grid {grid-template-columns: repeat(2,minmax(0,1fr))}
+}
+@media(max-width: 760px) {
+  .rx-shell {display: flex; flex-direction: column}
+  .rx aside {padding: 12px; display: grid; grid-template-columns: 1fr auto; align-items: center}
+  .rx aside .rx-logo {margin: 0 8px}
+  .rx aside button {padding: 9px; width: auto; white-space: nowrap; margin: 0; font-size: 13px}
+  .rx nav {grid-column: 1/-1; grid-row: 2; display: flex; overflow: auto; min-width: 0; margin-top: 8px}
+  .rx nav span {display: none}
+  .rx main {flex: 1}
+  .rx header {font-size: 13px; padding: 13px 4%}
+  .rx section {margin-top: 24px}
+  .rx-grid button {padding: 12px; font-size: 14px; flex-direction: column; text-align: center}
+  .rx-ask {gap: 4px; padding: 8px}
+  .rx-ask span {display: none}
+  .rx input {font-size: 16px}
+}
+.rx-shell button.rx-launch {position:fixed; right:18px; bottom:14px; background:#2758bf; color:white; border:1px solid #729af3; box-shadow:0 6px 25px #0003}
+.rx-coach {margin:auto 0 auto auto; width:min(420px,100%); height:100dvh; max-height:100dvh; max-width:100%; padding:24px; background:var(--bg-app); color:var(--ink); border:0; border-left:1px solid var(--line); overflow:auto}
+.rx-coach::backdrop {background:#07091d80}
+.rx-coach .rx-row {justify-content:space-between}
+.rx-coach li {margin:10px 0 10px 20px}
+.rx-history {max-height:42dvh; overflow:auto; margin:14px 0; padding:14px; background:var(--bg-card); border:1px solid var(--line); border-radius:14px}
+.rx-history article + article {border-top:1px solid var(--line); padding-top:12px}
+.rx-history b {color:var(--highlight)}
+.rx-profile fieldset {border:0; border-top:1px solid var(--line); padding:18px 0; margin:18px 0; min-width:0}
+.rx-profile legend {padding-right:12px; font-weight:700; color:var(--highlight)}
+.rx-profile-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr)); gap:8px 18px}
+.rx-profile-grid span {display:block; margin:-10px 0 12px; font-size:13px; color:var(--text-secondary)}
+.rx-profile label.rx-confirm {display:flex; align-items:center; gap:10px; margin-bottom:16px}
+.rx-profile .rx-confirm input {width:18px; height:18px; flex-shrink:0; margin:0}
+.rx-shell input.rx-picker {display:none}
+.rx-shell button.rx-plus {width:40px; height:40px; border-radius:50%; font-size:25px; padding:0; line-height:1; color:var(--highlight)}
+.rx-shell button.rx-attached {max-width:100%; overflow-wrap:anywhere; font-size:13px; padding:7px 12px; color:var(--highlight)}
+.rx-ask {flex-wrap:wrap}
+.rx-ask .rx-attached {order:1; flex-basis:100%; text-align:left}
+.rx-shell .rx-ask textarea {flex:1; margin:0; resize:vertical; border:0; background:transparent; padding:10px 4px; max-height:40vh}
+.rx-download {display:grid; gap:12px; min-width:0}
+.rx-download :is(video,img,audio) {max-width:100%; max-height:50vh; border-radius:12px}
+.rx-shell header {flex-wrap:wrap}
+.rx-shell header button {font-size:13px; padding:8px 12px}
+body:not(.light-mode) .rx-login {background:radial-gradient(ellipse at top left,#262251,transparent 65%),var(--bg-app); --ink:var(--text-primary); --line:var(--border-medium); --accent:#91baff; color-scheme:dark}
+body:not(.light-mode) .rx-login :is(.rx-card, input, button, .rx-modes) {background:var(--bg-sidebar); color:var(--ink)}
+body:not(.light-mode) .rx-login :is(button.primary,button[aria-pressed=true]) {background:#2758bf; color:white}
+body:not(.light-mode) .rx-login p:not([role]) {color:var(--text-secondary)}

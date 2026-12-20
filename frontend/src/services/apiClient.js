@@ -5,7 +5,7 @@ export const getApiUrl = () => {
     if (typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
         return "http://localhost:8000";
     }
-    return "https://relex-ai-backend.onrender.com";
+    return "https://relex-ai.onrender.com";
 };
 
 export async function apiFetch(path, options = {}) {
@@ -36,6 +36,10 @@ export async function apiFetch(path, options = {}) {
     // =========================
     // STREAMING SUPPORT
     // =========================
+    if (options.stream === true && !res.ok && cleanPath.startsWith("/hr/")) {
+        const failure = await res.json().catch(() => null);
+        throw new Error(typeof failure?.detail === "string" ? failure.detail : "Check your file and try again.");
+    }
     if (options.stream === true) {
         if (!res.ok) {
             throw new Error("Streaming request failed");

@@ -17,6 +17,8 @@ from routers import (
     export_router,
     voice_router,
     prompt_router,
+    hr,
+    profile,
     share_router
 )
 from services.faiss_service import reset_faiss, build_faiss_index
@@ -100,7 +102,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["X-AI-Context"]
+    expose_headers=["X-AI-Context", "X-Turn-Id"]
 )
 
 import os
@@ -115,6 +117,8 @@ app.mount("/uploads", StaticFiles(directory=UPLOADS_DIR), name="uploads")
 # ROUTERS
 # =========================================================
 
+app.include_router(hr.router)
+app.include_router(profile.router)
 app.include_router(message_router.router)
 app.include_router(auth_router.router)
 app.include_router(chat_router.router)
